@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block title %}Editar Perfil{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="container mt-5 mb-5">
+    <div class="row">
+      <div class="col-md-6 mx-auto">
+
+        <h2 class="mb-4">Editar Perfil</h2>
+
+        <div class="bg-white p-4 rounded shadow-sm">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-group text-right mt-4">
+              <a href="{% url 'profile' %}" class="btn btn-secondary mr-2">Cancelar</a>
+              <input type="submit" class="btn btn-success" value="Guardar Cambios">
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

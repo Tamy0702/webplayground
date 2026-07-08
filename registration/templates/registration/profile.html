@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+{% block title %}Mi Perfil{% endblock %}
+{% block content %}
+<main role="main">
+  <div class="container mt-5 mb-5">
+    <div class="row">
+      <div class="col-md-6 mx-auto">
+
+        <div class="bg-white p-4 rounded shadow-sm text-center">
+
+          {% if profile.avatar %}
+            <img src="{{ profile.avatar.url }}" alt="Avatar de {{ request.user.username }}"
+                 class="rounded-circle mb-3" style="width:120px; height:120px; object-fit:cover;">
+          {% else %}
+            <div class="rounded-circle bg-secondary mx-auto mb-3 d-flex align-items-center justify-content-center"
+                 style="width:120px; height:120px;">
+              <i class="fa fa-user fa-3x text-white"></i>
+            </div>
+          {% endif %}
+
+          <h2 class="mb-1">{{ request.user.username }}</h2>
+          <p class="text-muted mb-3">{{ request.user.email }}</p>
+
+          {% if profile.bio %}
+            <p class="text-left">{{ profile.bio }}</p>
+          {% else %}
+            <p class="text-muted font-italic">Aún no has agregado una biografía.</p>
+          {% endif %}
+
+          <p class="small text-muted">Miembro desde {{ profile.created_at|date:"d/m/Y" }}</p>
+
+          <a href="{% url 'profile_edit' %}" class="btn btn-secondary mt-2">Editar Perfil</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
